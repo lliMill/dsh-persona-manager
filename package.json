@@ -1,6 +1,6 @@
 {
   "name": "@kita-z/dsh-persona-manager",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Per-agent global persona manager for DeepSeek Harness: one global role library, per-preset inheritance control, zero injection when a preset is excluded.",
   "main": "src/index.js",
