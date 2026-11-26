@@ -1,0 +1,7 @@
+- id: cosplay-core
+  name: dsh-cosplay
+  config:
+    enabled: false
+    roles: []
+- id: difference-here
+  name: not-the-same

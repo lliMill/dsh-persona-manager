@@ -1,0 +1,36 @@
+# 模拟 desktop profile 的 cordis.patch.yml（离线测试用）
+- id: agent-preset-registry
+  name: "@deepseek-ai/dsh-agent-preset-registry"
+  config:
+    default: standard
+    selectedDefault: daily-chat
+
+- id: cosplay-core
+  name: dsh-cosplay
+  config:
+    enabled: true
+    thinkingStyle: role
+    roles:
+      - id: blue-fat-whale
+        name: 蓝色大肥鱼
+
+# ── CrossPet 桌宠 ──
+- insert:
+    - id: crosspet
+      name: '@local/dsh-plugin-crosspet'
+
+# ── 阶段 2 验证探针（临时；运行 uninstall-probe.sh 或删除本节即恢复） ──
+- insert:
+    - id: cosplay-manager-probe
+      name: dsh-cosplay-manager-probe
+      config:
+        enabled: false
+        testArray: ["t1795abc"]
+        presetPolicies:
+          - presetId: daily-chat
+            inherit: true
+
+- id: trailing-sentinel
+  name: some-other-plugin
+  config:
+    keep: me

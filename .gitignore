@@ -1,0 +1,27 @@
+node_modules/
+*.zip
+*.zip.prev
+*.log
+tmp-*
+.probe/
+probe/
+probe-*/
+dsh-test-root/
+
+# 本地调试脚本
+scripts/_read-asar.py
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 发布产物（上传到 GitHub Release，不进仓库）
+*.tgz
+
+# 发布凭据（不提交）
+.npmrc
+
+# 本地历史备份（源码副本，不提交）
+backup/

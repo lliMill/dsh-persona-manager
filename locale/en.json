@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Role setup",
+    "description": "Per-mode persona control: one shared role library, and each mode either follows the current role or gets its own card or prompt. A mode with neither receives no persona text at all, so that session's system prompt matches an installation without this plugin. Switching the current role updates every following mode. All settings apply from the next model step without a restart. The plugin only reads and writes its own configuration row: no network requests, no commands, no data outside the profile."
+  }
+}

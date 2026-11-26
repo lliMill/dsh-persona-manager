@@ -1,0 +1,9 @@
+# 结构被手工改坏的情形：段首存在，但下一条不是 - insert:
+- id: cosplay-core
+  name: dsh-cosplay
+
+# ── 阶段 2 验证探针（临时；运行 uninstall-probe.sh 或删除本节即恢复） ──
+- id: something-else
+  name: unrelated-plugin
+  config:
+    keep: me

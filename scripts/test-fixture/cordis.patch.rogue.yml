@@ -1,0 +1,11 @@
+# 段内混入非法顶格内容（应中止）
+- id: cosplay-core
+  name: dsh-cosplay
+
+# ── 阶段 2 验证探针（临时；运行 uninstall-probe.sh 或删除本节即恢复） ──
+- insert:
+    - id: cosplay-manager-probe
+      name: dsh-cosplay-manager-probe
+BROKEN TOP LEVEL CONTENT
+- id: after
+  name: other

@@ -1,0 +1,15 @@
+# dsh-persona-manager bundle patch
+#
+# 单个主机行 persona-manager 提供全部能力：
+#   - 全局角色库与开关（存本行 Config，字段 volatile，改完下一个模型步骤生效）；
+#   - 全局变量 {{persona_manager_role}} + 段 persona-manager-persona：
+#     被 inherit 的会话注入当前角色，被 exclude 的会话渲染空串（宿主过滤空 section，
+#     等于没有这个插件）；
+#   - 全局 persona_* 工具（管理类在开关关闭时仍可用，switch 需要开关开启）；
+#   - 浏览器侧设置页「角色性格」，经 package.json 的 dsh.client 自动装载 ./client。
+#
+# 安装方式：plugin_manager install_bundle（本包目录），不要手工改 profile 的 patch。
+- insert:
+    - id: persona-manager
+      name: '@kita-z/dsh-persona-manager'
+      config: {}

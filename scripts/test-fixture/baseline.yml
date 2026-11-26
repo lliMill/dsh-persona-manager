@@ -1,0 +1,11 @@
+- id: cosplay-core
+  name: dsh-cosplay
+  config:
+    enabled: true
+    roles:
+      - id: whale
+        name: 鲸鲸
+- id: outro
+  name: some-plugin
+  config:
+    keep: me

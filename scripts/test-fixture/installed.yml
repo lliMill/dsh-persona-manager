@@ -1,0 +1,20 @@
+- id: cosplay-core
+  name: dsh-cosplay
+  config:
+    enabled: true
+    roles:
+      - id: whale
+        name: 鲸鲸
+# ── dsh-cosplay-manager 注册段 ──
+- insert:
+    - id: cosplay-manager
+      name: dsh-cosplay-manager
+- id: cosplay-manager
+  name: dsh-cosplay-manager
+  config:
+    enabled: true
+    roles: []
+- id: outro
+  name: some-plugin
+  config:
+    keep: me

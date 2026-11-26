@@ -1,0 +1,10 @@
+# 同时装了主探针与 probe-any 的情形
+- id: cosplay-core
+  name: dsh-cosplay
+
+# ── 阶段 2 验证探针（临时；运行 uninstall-probe.sh 或删除本节即恢复） ──
+- insert:
+    - id: cosplay-manager-probe
+      name: dsh-cosplay-manager-probe
+    - id: probe-any-schema
+      name: probe-any-schema

@@ -1,0 +1,10 @@
+# probe-any 条目被改坏（应中止，而不是当成“没装 any”）
+- id: cosplay-core
+  name: dsh-cosplay
+
+# ── 阶段 2 验证探针（临时；运行 uninstall-probe.sh 或删除本节即恢复） ──
+- insert:
+    - id: cosplay-manager-probe
+      name: dsh-cosplay-manager-probe
+    - id: probe-any-schema-BROKEN
+      name: probe-any-schema

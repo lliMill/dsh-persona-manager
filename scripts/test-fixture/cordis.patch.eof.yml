@@ -1,0 +1,12 @@
+# 探针段在文件末尾（真实安装场景）
+- id: cosplay-core
+  name: dsh-cosplay
+  config:
+    enabled: true
+
+# ── 阶段 2 验证探针（临时；运行 uninstall-probe.sh 或删除本节即恢复） ──
+- insert:
+    - id: cosplay-manager-probe
+      name: dsh-cosplay-manager-probe
+      config:
+        enabled: true
