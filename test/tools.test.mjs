@@ -9,7 +9,7 @@ function harness(stateOverrides = {}) {
     thinkingStyle: 'neutral',
     defaultPolicy: 'inherit',
     activeRoleId: 'whale',
-    roles: [{ id: 'whale', name: '鲸鲸', description: '海洋系少女', extensionsRaw: '{"v2":{},"internal":{}}' }],
+    roles: [{ id: 'whale', name: '蓝色大肥鱼', description: '海洋系少女', extensionsRaw: '{"v2":{},"internal":{}}' }],
     agentPolicies: [],
     migration: {},
     issues: [],
@@ -82,7 +82,7 @@ test('import_v2：空 id 的卡被跳过，且不写入', async () => {
 
 test('import_v2：全部是重复卡 → saved:false 且不写入', async () => {
   const { handlers, writes } = harness()
-  const card = { data: { name: '鲸鲸', extensions: { dshCosplayManager: { id: 'whale' } } } }
+  const card = { data: { name: '蓝色大肥鱼', extensions: { dshCosplayManager: { id: 'whale' } } } }
   const out = JSON.parse(await handlers.persona_import_v2({ cards: JSON.stringify([card]) }))
   assert.equal(out.saved, false)
   assert.equal(writes.length, 0)
@@ -225,9 +225,9 @@ test('migrate_apply：指纹包含 migration，单独变化也会被拒绝', asy
 test('migrate_apply：同长度不同内容不会被误判为相同（无弱哈希碰撞）', async () => {
   // "Aa" 与 "BB" 长度相同，旧实现的 32 位哈希会碰撞
   const { handlers, writes, state } = harness({ activeRoleId: '' })
-  state.roles = [{ id: 'whale', name: '鲸鲸', description: 'Aa', extensionsRaw: '{"v2":{},"internal":{}}' }]
+  state.roles = [{ id: 'whale', name: '蓝色大肥鱼', description: 'Aa', extensionsRaw: '{"v2":{},"internal":{}}' }]
   const token = await previewToken(handlers, { sourceRoles: '[]' })
-  state.roles = [{ id: 'whale', name: '鲸鲸', description: 'BB', extensionsRaw: '{"v2":{},"internal":{}}' }]
+  state.roles = [{ id: 'whale', name: '蓝色大肥鱼', description: 'BB', extensionsRaw: '{"v2":{},"internal":{}}' }]
   const out = await handlers.persona_migrate_apply({ token })
   assert.match(out, /已变化/)
   assert.equal(writes.length, 0)

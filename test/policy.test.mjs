@@ -42,8 +42,8 @@ test('NO_PRESET 是正常身份，按默认策略走', () => {
 test('显式 exclude 压过 defaultPolicy=inherit', () => {
   const r = decideInheritance({
     enabled: true,
-    presetId: 'dlsite-voice-translator-lite',
-    entries: [{ presetId: 'dlsite-voice-translator-lite', policy: 'exclude' }],
+    presetId: 'translation-preset-lite',
+    entries: [{ presetId: 'translation-preset-lite', policy: 'exclude' }],
     defaultPolicy: 'inherit',
   })
   assert.equal(r.inherit, false)

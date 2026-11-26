@@ -30,7 +30,7 @@ function makeConfig(overrides = {}) {
     thinkingStyle: ref('neutral'),
     defaultPolicy: ref('inherit'),
     activeRoleId: ref('whale'),
-    roles: ref([{ id: 'whale', name: '鲸鲸', description: '海洋系少女' }]),
+    roles: ref([{ id: 'whale', name: '蓝色大肥鱼', description: '海洋系少女' }]),
     agentPolicies: ref([]),
     migration: ref({}),
   }
@@ -220,9 +220,9 @@ test('provider：preset 显式 exclude → 空串', () => {
   const provider = makeProvider(
     makeConfig({
       defaultPolicy: ref('inherit'),
-      agentPolicies: ref([{ presetId: 'dlsite-voice-translator-lite', policy: 'exclude' }]),
+      agentPolicies: ref([{ presetId: 'translation-preset-lite', policy: 'exclude' }]),
     }),
-    { presetId: 'dlsite-voice-translator-lite' },
+    { presetId: 'translation-preset-lite' },
   )
   assert.equal(provider({ agent: AGENT }), '')
 })
@@ -333,7 +333,7 @@ test('provider：resolvePreset 抛错 → 空串', () => {
 // ── generateRoleId ───────────────────────────────────────────────────────
 
 test('generateRoleId：基础 slug 与去重', () => {
-  assert.equal(generateRoleId([], '鲸鲸'), '鲸鲸')
+  assert.equal(generateRoleId([], '蓝色大肥鱼'), '蓝色大肥鱼')
   assert.equal(generateRoleId([], 'Hello World!'), 'hello-world')
   assert.equal(generateRoleId([{ id: 'hello' }], 'Hello'), 'hello-2')
   assert.equal(generateRoleId([{ id: 'hello' }, { id: 'hello-2' }], 'Hello'), 'hello-3')

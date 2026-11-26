@@ -6,10 +6,10 @@ import { buildMigrationResult, MIGRATION_SOURCE } from '../src/migrate.js'
 const SOURCE = {
   enabled: true,
   thinkingStyle: 'role',
-  activeRole: 'role-mwj5d20twd',
+  activeRole: 'role-example-002',
   roles: [
     { id: 'blue-fat-whale', name: '蓝色大肥鱼', style: '软糯' },
-    { id: 'role-mwj5d20twd', name: '鲸鲸', style: '更软', customField: '保留我' },
+    { id: 'role-example-002', name: '蓝色大肥鱼', style: '更软', customField: '保留我' },
   ],
 }
 
@@ -18,8 +18,8 @@ const FIXED_NOW = new Date('2026-11-25T00:00:00.000Z')
 test('基本迁移：源角色全部导入，activeRole 指向源当前角色', () => {
   const r = buildMigrationResult({ source: SOURCE, sourceVersion: '0.5.1', now: FIXED_NOW })
   assert.equal(r.roles.length, 2)
-  assert.deepEqual(r.report.added, ['blue-fat-whale', 'role-mwj5d20twd'])
-  assert.equal(r.activeRoleId, 'role-mwj5d20twd')
+  assert.deepEqual(r.report.added, ['blue-fat-whale', 'role-example-002'])
+  assert.equal(r.activeRoleId, 'role-example-002')
   assert.equal(r.report.activeRoleSource, 'source')
   assert.equal(r.thinkingStyle, 'role')
   assert.deepEqual(r.migration, { from: MIGRATION_SOURCE, version: '0.5.1', at: '2026-11-25T00:00:00.000Z' })
@@ -27,16 +27,16 @@ test('基本迁移：源角色全部导入，activeRole 指向源当前角色', 
 
 test('本地优先：同 id 的本地角色不被源覆盖', () => {
   const local = {
-    roles: [{ id: 'blue-fat-whale', name: '本地改过的鲸鲸', style: '本地风格' }],
+    roles: [{ id: 'blue-fat-whale', name: '本地改过的蓝色大肥鱼', style: '本地风格' }],
     activeRoleId: 'blue-fat-whale',
     thinkingStyle: 'neutral',
   }
   const r = buildMigrationResult({ source: SOURCE, local, now: FIXED_NOW })
   const whale = r.roles.find((x) => x.id === 'blue-fat-whale')
-  assert.equal(whale.name, '本地改过的鲸鲸')
+  assert.equal(whale.name, '本地改过的蓝色大肥鱼')
   assert.equal(whale.style, '本地风格')
   assert.deepEqual(r.report.kept, ['blue-fat-whale'])
-  assert.deepEqual(r.report.added, ['role-mwj5d20twd'])
+  assert.deepEqual(r.report.added, ['role-example-002'])
   assert.equal(r.report.activeRoleSource, 'local')
 })
 
@@ -68,7 +68,7 @@ test('enabled 恒不导入', () => {
 
 test('未知顶层字段在迁移路径保真', () => {
   const r = buildMigrationResult({ source: SOURCE, now: FIXED_NOW })
-  const whale = r.roles.find((x) => x.id === 'role-mwj5d20twd')
+  const whale = r.roles.find((x) => x.id === 'role-example-002')
   const raw = JSON.parse(whale.extensionsRaw)
   assert.equal(raw.internal.customField, '保留我')
 })

@@ -21,7 +21,7 @@ function makeConfig(overrides = {}) {
     thinkingStyle: ref('neutral'),
     defaultPolicy: ref('inherit'),
     activeRoleId: ref('whale'),
-    roles: ref([{ id: 'whale', name: '鲸鲸', description: '海洋系少女' }]),
+    roles: ref([{ id: 'whale', name: '蓝色大肥鱼', description: '海洋系少女' }]),
     agentPolicies: ref([]),
     hiddenPresets: ref([]),
     presetOrder: ref([]),

@@ -466,11 +466,11 @@ export function decideInheritance({ enabled, presetId, entries, defaultPolicy })
   config:
     enabled: true
     thinkingStyle: role
-    activeRole: role-mwj5d20twd
+    activeRole: role-example-002
     roles: [ ...13 个标准字段 + style/rules/behavior... ]
 ```
 
-已确认实际字段完整（当前有 2 个角色：`blue-fat-whale`、`role-mwj5d20twd`）。
+已确认实际字段完整（当前有 2 个角色：`blue-fat-whale`、`role-example-002`）。
 
 ### 8.3 读取方式
 
@@ -694,7 +694,7 @@ for (const card of cards) await ctx.settings.update(ENTRY_ID, { roles: [...] }) 
 
 ```
 [✓] 启用全局人格
-当前角色：🐋 鲸鲸（下拉切换）
+当前角色：🐋 蓝色大肥鱼（下拉切换）
 思考风格：( ) 中立  (•) 角色化
 默认继承策略：(•) 新 Agent 默认继承  ( ) 新 Agent 默认排除
 ```
@@ -708,8 +708,8 @@ for (const card of cards) await ctx.settings.update(ENTRY_ID, { roles: [...] }) 
 │ ☐ 显示名 / preset id           设置      当前有效状态         │
 ├──────────────────────────────────────────────────────────────┤
 │ ☐ 日常聊天  daily-chat        [默认▾]   ✓ 继承（跟随默认）    │
-│ ☐ Sameko 字幕  vtuber-subs…   [排除▾]   ✗ 排除（手动）        │
-│ ☐ DLsite 音烤  dlsite-voice…  [排除▾]   ✗ 排除（手动）        │
+│ ☐ 示例字幕  subtitle-preset…   [排除▾]   ✗ 排除（手动）        │
+│ ☐ 示例翻译  translation-preset…  [排除▾]   ✗ 排除（手动）        │
 │ ☐ 提示词大师  illustrious…    [默认▾]   ✓ 继承（跟随默认）    │
 │ ☐ （无预设）  (no-preset)     [默认▾]   ✓ 继承（跟随默认）    │
 │ ☐ 已删除的预设 old-xxx        [排除▾]   ✗ 排除（已失效）      │

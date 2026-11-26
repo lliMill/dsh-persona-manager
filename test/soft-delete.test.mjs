@@ -14,7 +14,7 @@ function ref(value) {
   return { get: () => value }
 }
 
-const WHALE = { id: 'whale', name: '鲸鲸', description: '海洋系少女', extensionsRaw: '{"v2":{},"internal":{}}' }
+const WHALE = { id: 'whale', name: '蓝色大肥鱼', description: '海洋系少女', extensionsRaw: '{"v2":{},"internal":{}}' }
 const CAT = { id: 'cat', name: '猫猫', description: '另一只', extensionsRaw: '{"v2":{},"internal":{}}' }
 
 function harness(roles = [WHALE, CAT], overrides = {}) {
@@ -72,7 +72,7 @@ test('list 不显示已删除的卡，并提示回收站数量', async () => {
   const deleted = { ...CAT, deletedAt: '2026-11-20T00:00:00.000Z' }
   const { handlers } = harness([WHALE, deleted])
   const out = await handlers.persona_list()
-  assert.match(out, /鲸鲸/)
+  assert.match(out, /蓝色大肥鱼/)
   assert.doesNotMatch(out, /猫猫/)
   assert.match(out, /回收站里还有 1 张/)
 })

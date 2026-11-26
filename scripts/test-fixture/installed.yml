@@ -4,7 +4,7 @@
     enabled: true
     roles:
       - id: whale
-        name: 鲸鲸
+        name: 示例角色
 # ── dsh-cosplay-manager 注册段 ──
 - insert:
     - id: cosplay-manager

@@ -48,8 +48,8 @@ test('normalizeRole：缺 name 返回 null（跳过语义）', () => {
 })
 
 test('normalizeRole：缺 id 时用 makeId 生成', () => {
-  const role = normalizeRole({ name: '鲸鲸' }, { makeId: (name) => `role-${name.length}` })
-  assert.equal(role.id, 'role-2')
+  const role = normalizeRole({ name: '蓝色大肥鱼' }, { makeId: (name) => `role-${name.length}` })
+  assert.equal(role.id, 'role-5')
 })
 
 test('normalizeRole：类型错误字段回落为空值而不是崩', () => {
@@ -112,13 +112,13 @@ const SAMPLE_V2 = {
   spec: 'chara_card_v2',
   spec_version: '2.0',
   data: {
-    name: '鲸鲸',
+    name: '蓝色大肥鱼',
     description: '海洋系少女',
     personality: '傲娇',
     scenario: '日常',
     first_mes: '嗨',
     mes_example: '……',
-    system_prompt: '你是鲸鲸',
+    system_prompt: '你是蓝色大肥鱼',
     post_history_instructions: '',
     creator_notes: '备注',
     character_version: '1.0',
@@ -135,7 +135,7 @@ const SAMPLE_V2 = {
 test('fromV2Card：标准字段与插件块正确映射', () => {
   const role = fromV2Card(SAMPLE_V2)
   assert.equal(role.id, 'whale')
-  assert.equal(role.name, '鲸鲸')
+  assert.equal(role.name, '蓝色大肥鱼')
   assert.equal(role.emoji, '🐋')
   assert.equal(role.style, '软糯')
   assert.equal(role.rules, '规矩')
@@ -196,7 +196,7 @@ test('toV2Card：结构正确，且只写 dshCosplayManager', () => {
   const card = toV2Card(fromV2Card(SAMPLE_V2))
   assert.equal(card.spec, 'chara_card_v2')
   assert.equal(card.spec_version, '2.0')
-  assert.equal(card.data.name, '鲸鲸')
+  assert.equal(card.data.name, '蓝色大肥鱼')
   assert.ok(card.data.extensions[EXT_KEY])
   assert.equal(LEGACY_EXT_KEY in card.data.extensions, false)
 })
@@ -234,7 +234,7 @@ test('round-trip：导入→导出→再导入，标准字段与两层未知字�
   const first = fromV2Card(SAMPLE_V2)
   const second = fromV2Card(toV2Card(first))
   assert.deepEqual(second, first)
-  assert.equal(second.name, '鲸鲸')
+  assert.equal(second.name, '蓝色大肥鱼')
   assert.equal(second.style, '软糯')
   assert.deepEqual(parseExtensionsRaw(second.extensionsRaw).v2, { unknownExt: { deep: [1, 2] } })
   assert.deepEqual(parseExtensionsRaw(second.extensionsRaw).internal, { customTopField: 'top-secret' })
@@ -248,7 +248,7 @@ test('round-trip：二次导出幂等', () => {
 test('round-trip：中文、引号、反斜杠、换行不丢失', () => {
   const tricky = {
     data: {
-      name: '鲸鲸 🐋',
+      name: '蓝色大肥鱼 🐋',
       description: '含"双引号"和\\反斜杠\n以及换行',
       extensions: { [EXT_KEY]: { id: 't' }, odd: '值 "quoted" \\ slash' },
       customTop: { nested: { deep: [null, true, 3.5] } },
@@ -264,7 +264,7 @@ test('round-trip：迁移路径（裸角色卡）也保真', () => {
   // 模拟原插件 config 里的 roles[]：没有 spec/data 包装，直接是角色卡对象
   const fromOriginalConfig = {
     id: 'blue-fat-whale',
-    name: '鲸鲸',
+    name: '蓝色大肥鱼',
     style: '软糯',
     customField: '原插件自定义数据',
   }
