@@ -17,14 +17,15 @@ url: https://github.com/lliMill/dsh-persona-manager
 name: lliMill/dsh-persona-manager
 category: identity
 description:
-  en: Per-mode persona control for DeepSeek Harness: one shared role library, and each mode either follows the current role or uses its own character card or prompt, injecting no persona text when neither is set.
-  zh: 按模式控制角色设定的 DeepSeek Harness 插件：一份共享角色库，每个模式要么跟随当前角色，要么使用自己的角色卡或提示词；两者都没设置时完全不注入角色文本。
+  en: 'Per-mode persona control for DeepSeek Harness: one shared role library, and each mode either follows the current role or uses its own character card or prompt, injecting no persona text when neither is set.'
+  zh: '按模式控制角色设定的 DeepSeek Harness 插件：一份共享角色库，每个模式要么跟随当前角色，要么使用自己的角色卡或提示词；两者都没设置时完全不注入角色文本。'
 ```
 
 说明：
 
 - **不要写 `tarball:`**——包已经发到 npm，市场会直接走 npm。
 - **不要写注释**：YAML 里的东西都是数据，注释会被当成字段内容。
+- **描述含 `: ` 必须加引号**，否则 YAML 会把它当成嵌套键，CI 直接挂。上面已经加好了。
 - `category: identity` 是分类枚举里最贴“身份/人设”的一项。
 - `name` 用 `lliMill/repo` 格式，不是 npm 包名。
 - `description.en` 必须单行、以句号结尾。含 `: `（冒号加空格）时要加引号，这里已经用冒号但后面紧跟单词、且整行没被 YAML 误判——如果 CI 报解析错误，把整行用单引号包起来。

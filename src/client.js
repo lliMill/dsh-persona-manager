@@ -15,7 +15,7 @@
  *   3. 挂载后直接用 `ctx.remote.personaManager`；不要在自己 inject 里声明自依赖。
  */
 window.__ModuleLoader__.load({
-  id: 'dsh-persona-manager',
+  id: '@kita-z/dsh-persona-manager',
   factory: (require) => {
     const React = require('react')
     const { useSyncExternalStore, useState, useCallback, useEffect, useRef } = React
@@ -237,7 +237,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      name: 'dsh-persona-manager',
+      name: '@kita-z/dsh-persona-manager',
       inject: ['remote', 'slots', 'connection'],
 
       async apply(ctx) {
