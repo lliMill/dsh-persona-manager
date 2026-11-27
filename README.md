@@ -90,10 +90,14 @@ node --test test/          # 需要 Node 22+
 
 ## 已验证 / 未验证
 
-**已验证**：隔离 profile 加载、8 工具注册、`settings.update` 落盘、重启持久化、真实 config 块装卸、`persona_*` 工具实测、思考风格热生效、`exclude` 下零注入的端到端行为、软删除与回收站全链路、`install_bundle` 的本地 link 安装、168 项单元测试。
+**已验证**：隔离 profile 加载、8 工具注册、`settings.update` 落盘、重启持久化、真实 config 块装卸、`persona_*` 工具实测、思考风格热生效、`exclude` 下零注入的端到端行为、软删除与回收站全链路、`install_bundle` 的本地 link 安装、175 项单元测试。
 
 **未验证**：从 npm 的正式安装（只测过本地目录链接）、图标与本地化在插件管理页的实际渲染、注入路径的并发写入、`adminPresets` 白名单的端到端行为（仅有纯函数测试）。
 
 ## 许可
 
 MIT，见 [LICENSE](./LICENSE)。
+
+## 致谢
+
+本项目在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的 coding agent 协作下完成：需求拆解、代码、测试、文档与发布流程均在人机协作中产出。
