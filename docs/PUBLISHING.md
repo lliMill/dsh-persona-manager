@@ -14,7 +14,7 @@
 | 描述属实、不带营销词 | ✅ 按实际功能写 |
 | 官方 `@deepseek-ai/*` 用 peerDependencies | ✅ |
 | peer 范围带显式预发布分支 | ✅ 三段 `||` |
-| 能通过 npm 安装 | ⬜ 待 npm 发布后验证 |
+| 能通过 npm 安装 | ✅ `@kita-z/dsh-persona-manager@0.3.0` 已发布（2026-12-13），registry tarball 可下载 |
 
 ## 二、发布步骤
 
@@ -99,8 +99,34 @@ npm ci && node scripts/generate-readme.mjs
 
 **本地 link 安装时 pnpm 会抱怨 peer 未解析。** 这是 link 安装特有的，npm 正式安装不会有这个问题，不影响功能。
 
+**Granular token 里两个 "Read and write" 不一样。** 只有 `Read and write (publish and stage)` 能发布正式版；选 `Read and write (stage only)` 时版本会进 npm 的暂存区（staging），`npm publish` 照样打印成功，但 `registry.npmjs.org` 上查不到这个版本。发布前确认 token 的权限行括号里带 `publish`。
+
+**发布后不要相信第一次查询。** registry 元数据在边缘节点有缓存，版本刚发布时可能几分钟内仍返回旧的 `dist-tags.latest` 和旧版本列表。判断是否发布成功要用「带时间戳的 URL 破缓存 + 等 1–2 分钟」再查，别用 `pnpm view`（它还有自己的本地元数据缓存）：
+
+```powershell
+$t = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+Invoke-RestMethod "https://registry.npmjs.org/@kita-z%2Fdsh-persona-manager?t=$t" | Select-Object -ExpandProperty 'dist-tags'
+```
+
+2026-12-13 发 0.3.0 时就栽在这里：第一次其实是发成功了，但因为立刻查询看到旧数据，误判成「进了暂存区」，重发时报 `E409 Cannot publish over previously staged version` / `E403 ... previously published versions`，才反推出它早就上线了。
+
 ## 四、发布后要做的验证
 
 1. 换一个干净的 `DSH_HOME`，用 `plugin_manager install_bundle` 从 npm 装一次，确认能装、能开、设置页正常。
-2. 确认 `persona_*` 工具都在（8 个）。
-3. 确认图标与标题在插件页显示为「角色性格管理」/「Cosplay manager」。
+2. 确认 `persona_*` 工具都在（11 个）。
+3. 确认设置页里能打开「角色设定」这一栏，且 `settings.section` 的 occupant 里有 `@kita-z/dsh-persona-manager`。
+
+## 五、发布记录
+
+| 版本 | 日期 | 说明 |
+|---|---|---|
+| 0.2.0 | 2026-11-27 | 首发 |
+| 0.2.1 | 2026-11-28 | 包名与 client 模块 id 对齐 |
+| 0.2.2 | 2026-11-29 | 同上后的补丁 |
+| **0.3.0** | **2026-12-13** | 适配 DSH 0.3.0-rc.1：`engines.dsh` 增加 0.3 线；`resolvePresetId` 改读 `AssembleContext.session`；工具可见性从 `register(tool, { when })` 改为 `AgentToolRegistry` + 每步 `set(agent, names)`。仓库提交 `7daa0b9`。 |
+
+发布产物自查（下载官方 tarball 后核对）：
+
+- `package.json` 的 `version` 与 `engines.dsh` 是否包含目标 harness 版本；
+- `src/index.js` 是否含 `AgentToolRegistry`、不含旧 `when: ({ agent })`；
+- 包内 15 个文件，不应出现 `backup/`、`probe/`、`test/`、`scripts/`、`docs/`。

@@ -75,3 +75,15 @@ description:
 - [ ] `https://www.npmjs.com/package/@kita-z/dsh-persona-manager` 显示 0.2.1、Repository 指向 lliMill
 - [ ] `https://github.com/lliMill/dsh-persona-manager` 有 `dsh-plugin` topic
 - [ ] 从一个干净环境 `install_bundle` 能装上（可选，需要隔离 profile）
+
+## 六、以后发新版还需要提 PR 吗
+
+**不需要。** 2026-12-13 查过上游仓库，本条目（`data/plugins/lliMill__dsh-persona-manager.yml`）里只有 `url` / `name` / `category` / `description` 四个字段，**没有版本号字段**；`contributing.md` 里写明 `version` 只用于「把 GitHub Release tarball 作为安装源」的条目。npm 安装的条目由市场和客户端在请求时直接读 npm 的 `dist-tags.latest`（`dshmarket/lib/release-candidates.js`），发新版后自动生效。
+
+两点容易误会的事：
+
+1. **条目里的描述不需要跟着版本改**，只有功能说法变了（比如新增能力、换了定位）才值得改一次，改的时候只动自己那一条。
+2. **刚发布的版本不会立刻被装上**：`dsh plugin add` 走 pnpm，而 pnpm 默认跳过发布不满 24 小时的版本（`contributing.md` 有实测数据）。要马上试新版得写明确版本号，例如 `dsh plugin add @kita-z/dsh-persona-manager@0.3.0`。
+
+所以：发版 → 等约 24 小时 → 市场和安装才会自然解析到新版本；中间看到旧版本号不是条目没更新。
+
