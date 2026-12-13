@@ -125,12 +125,14 @@ export function findActiveRole(state) {
  * 关键：不能把 false / 42 / {} 这类异常值当成 NO_PRESET——默认策略为 inherit 时
  * 那会导致误注入。
  */
-export function resolvePresetId({ registry, agent } = {}) {
-  const session = agent?.session
-  if (session === undefined || session === null) return UNDETERMINED
+export function resolvePresetId({ registry, session, agent } = {}) {
+  // 0.3.0 起 systemPrompt 的 AssembleContext 只给 session（不再给 agent），
+  // 而 Agent 的公开类型只剩 id；两代入口都接受，取到 Session 即可。
+  const target = session ?? agent?.session
+  if (target === undefined || target === null) return UNDETERMINED
   if (registry === undefined || registry === null) return UNDETERMINED
   try {
-    const value = registry.presetForSession(session)
+    const value = registry.presetForSession(target)
     if (value === null || value === undefined) return NO_PRESET
     if (typeof value === 'string') return value
     if (typeof value === 'object' && typeof value.id === 'string') return value.id

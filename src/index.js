@@ -13,6 +13,7 @@
  */
 import z from '@deepseek-ai/schemastery'
 import { defineTool } from '@deepseek-ai/dsh-tools'
+import { AgentToolRegistry } from '@deepseek-ai/dsh-tools/pipeline'
 import { PERSONA_ORDER, PERSONA_SECTION, PERSONA_VARIABLE, createPersonaProvider, readState, renderPersona, resolvePresetId } from './runtime.js'
 import { shouldExposeTool } from './policy.js'
 import { createToolHandlers } from './tools.js'
@@ -195,7 +196,8 @@ export function apply(ctx, config) {
 
   const provider = createPersonaProvider({
     readState: read,
-    resolvePreset: (context) => resolvePresetId({ registry: registry(), agent: context?.agent }),
+    // 0.3.0 起 AssembleContext 提供 session（不再有 agent 字段）；两代都接受。
+    resolvePreset: (context) => resolvePresetId({ registry: registry(), session: context?.session, agent: context?.agent }),
     render: renderPersona,
   })
 
@@ -220,12 +222,18 @@ export function apply(ctx, config) {
     return
   }
 
-  let registered = 0
+  // 0.3.0 起宿主移除了 register(tool, { when })，改用「每个 Agent 一份工具集」的
+  // AgentToolRegistry（升级指南 v0.2.3-alpha.2/tool-registry-roots）。做法：
+  //   1. 工具注册进私有 AgentToolRegistry，再 include 给 ctx.tools；
+  //   2. Agent 创建时、每个模型步骤前，按当前状态 set(agent, names)。
+  // 旧版 when 是“每个模型步骤求值一次”，pre-step 同步即等价语义。
+  const toolRegistry = new AgentToolRegistry()
+  const registeredNames = []
   for (const [toolName, meta] of Object.entries(TOOL_METADATA)) {
     const handler = handlers[toolName]
     if (typeof handler !== 'function') continue
     try {
-      tools.register(
+      toolRegistry.register(
         defineTool({
           name: toolName,
           description: meta.description,
@@ -233,35 +241,79 @@ export function apply(ctx, config) {
           output: textOutput,
           execute: (args) => handler(args ?? {}),
         }),
-        {
-          // 每个模型步骤求值一次：管理类工具只在 adminPresets 白名单内的 Agent 可见。
-          // 白名单为空 = 不限制；身份解析失败时管理工具直接消失（fail-closed）。
-          // 条件抛错会让宿主判定 TOOL_ACTIVATION_FAILED 并中断步骤准备，所以必须兜住。
-          when: ({ agent }) => {
-            try {
-              const state = read()
-              if (state.toolAccess !== 'managed') return true
-              const presetId = resolvePresetId({ registry: registry(), agent })
-              return shouldExposeTool({
-                toolName,
-                presetId,
-                adminPresets: state.adminPresets,
-                toolAccess: state.toolAccess,
-              })
-            } catch {
-              return false
-            }
-          },
-        },
       )
-      registered += 1
+      registeredNames.push(toolName)
     } catch (error) {
       console.warn(`[persona-manager] register ${toolName} failed: ${error?.message ?? error}`)
     }
   }
 
+  let included = false
+  try {
+    // 先注册再 include：名称冲突会让本插件在加载期直接失败，而不是运行期才炸。
+    tools.include(toolRegistry)
+    included = true
+  } catch (error) {
+    console.warn(`[persona-manager] include tool registry failed: ${error?.message ?? error}`)
+  }
+
+  const agents = () => {
+    try {
+      return ctx.get('agents')
+    } catch {
+      return undefined
+    }
+  }
+
+  // 管理类工具只在 adminPresets 白名单内的 Agent 可见；白名单为空 = 全部禁用；
+  // 身份解析失败时管理工具直接消失（fail-closed）。只读工具永远可见。
+  const namesFor = (state, presetId) =>
+    registeredNames.filter((toolName) => shouldExposeTool({
+      toolName,
+      presetId,
+      adminPresets: state.adminPresets,
+      toolAccess: state.toolAccess,
+    }))
+
+  const syncAgentTools = (agent) => {
+    if (!included || agent === undefined || agent === null) return
+    try {
+      const state = read()
+      const presetId = state.toolAccess === 'managed'
+        ? resolvePresetId({ registry: registry(), agent })
+        : ''
+      toolRegistry.set(agent, namesFor(state, presetId))
+    } catch {
+      // 单 Agent 失败不能影响其它 Agent：失败时把工具全撤掉（fail-closed）。
+      try {
+        toolRegistry.set(agent, [])
+      } catch {
+        /* Agent 已经销毁 */
+      }
+    }
+  }
+
+  // Agent 创建时定初始工具集；加载前就活着的 Agent 走 agents.list()。
+  ctx.on('agent/created', (payload) => {
+    syncAgentTools(payload?.agent)
+  })
+  // 每个模型步骤前重算一次：管理员名单 / 开关改动无需重启即可生效。
+  // 必须是 waterfall 形态，返回 next() 的决策，本监听器只做副作用。
+  ctx.on('agent/pre-step', async (payload, next) => {
+    const decision = await next()
+    syncAgentTools(payload?.agent)
+    return decision
+  })
+  // 空白会话切换预设只发 session 事件，不重新创建 Agent。
+  ctx.on('session/event', (session, event) => {
+    if (event?.type !== 'agent-preset/selected') return
+    const agent = agents()?.get?.(session?.id)
+    if (agent !== undefined) syncAgentTools(agent)
+  })
+  for (const agent of agents()?.list?.() ?? []) syncAgentTools(agent)
+
   const total = Object.keys(TOOL_METADATA).length
   console.log(
-    `[persona-manager] loaded (entry=${ENTRY_ID}, tools=${registered}/${total}${registered < total ? ' — 有工具注册失败' : ''})`,
+    `[persona-manager] loaded (entry=${ENTRY_ID}, tools=${registeredNames.length}/${total}${registeredNames.length < total ? ' — 有工具注册失败' : ''}${included ? '' : ', registry 未挂载'})`,
   )
 }
